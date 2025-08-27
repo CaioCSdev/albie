@@ -13,8 +13,8 @@ class StopwatchApp(App):
 
     def compose(self) -> ComposeResult:
         """Create child widgets for the app."""
-        yield Header()
         yield Footer()
+        yield Header()
 
     def action_toggle_dark(self) -> None:
         """An action to toggle dark mode."""
