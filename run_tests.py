@@ -5,15 +5,15 @@ Test runner script for Albie using uv.
 This script provides a convenient way to run tests with different options.
 """
 
-import sys
 import subprocess
+import sys
 from pathlib import Path
 
 
 def run_command(cmd: list[str]) -> int:
     """Run a command and return the exit code."""
     print(f"Running: {' '.join(cmd)}")
-    result = subprocess.run(cmd, cwd=Path(__file__).parent)
+    result = subprocess.run(cmd, cwd=Path(__file__).parent, check=False)  # noqa: S603
     return result.returncode
 
 
@@ -43,7 +43,9 @@ def main():
         exit_code = run_command(["uv", "run", "pytest", "tests/test_main.py", "-v"])
 
     elif command == "execution":
-        exit_code = run_command(["uv", "run", "pytest", "tests/test_main_execution.py", "-v"])
+        exit_code = run_command(
+            ["uv", "run", "pytest", "tests/test_main_execution.py", "-v"]
+        )
 
     elif command == "quick":
         exit_code = run_command(["uv", "run", "pytest", "--tb=line", "-q"])
@@ -54,7 +56,9 @@ def main():
     elif command == "coverage":
         # Try to run with coverage, fall back to regular tests if not available
         try:
-            exit_code = run_command(["uv", "run", "pytest", "--cov=.", "--cov-report=term-missing"])
+            exit_code = run_command(
+                ["uv", "run", "pytest", "--cov=.", "--cov-report=term-missing"]
+            )
         except FileNotFoundError:
             print("Coverage not available, running regular tests...")
             exit_code = run_command(["uv", "run", "pytest", "-v"])
